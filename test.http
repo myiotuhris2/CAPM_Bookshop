@@ -1,0 +1,82 @@
+###
+# Send Request
+Get http://localhost:4004/odata/v4/catalog/Books
+
+###
+# Send Request
+Get http://localhost:4004/odata/v4/catalog/ListOfBooks
+
+###
+# Send Request
+Get http://localhost:4004/odata/v4/catalog/Genres
+
+###
+# Send Request
+Get http://localhost:4004/odata/v4/catalog/Currencies
+
+###
+# Send Request
+Get http://localhost:4004/odata/v4/admin/Books
+
+###
+# Send Request
+Get http://localhost:4004/odata/v4/admin/Authors
+
+###
+POST http://localhost:4004/odata/v4/catalog/submitOrder
+Content-Type: application/json
+
+{
+    "book": 207,
+    "quantity": 2
+}
+
+###
+POST http://localhost:4004/odata/v4/admin/Books
+Content-Type: application/json
+
+{
+    "ID": 209,
+    "stock": 40,
+    "author_ID": 101,
+    "title": "MyStory",
+    "descr": "Story",
+    "genre_ID": "Short Story",
+    "price": 100,
+    "currency_code": "USD"
+}
+
+###
+POST http://localhost:4004/odata/v4/order/Orders
+Content-Type: application/json
+
+{
+  "product": "Laptop",
+  "amount": 40000
+}
+
+### Add Stock
+POST http://localhost:4004/odata/v4/admin/addStock
+Content-Type: application/json
+
+{
+    "book": 207,
+    "quantity": 10,
+    "reason": "New shipment received"
+}
+
+### Remove Stock
+POST http://localhost:4004/odata/v4/admin/removeStock
+Content-Type: application/json
+
+{
+    "book": 207,
+    "quantity": 2,
+    "reason": "Damaged books removed"
+}
+
+### Get Stock Movements
+GET http://localhost:4004/odata/v4/admin/StockMovements
+
+### Get Stock Movements for specific book
+GET http://localhost:4004/odata/v4/admin/StockMovements?$filter=book_ID eq 207&$orderby=createdAt desc

@@ -1,0 +1,66 @@
+{
+  "name": "demoapp",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@cap-js/postgres": "^2.3.0",
+    "@cap-js/sqlite": "^2.4.0",
+    "@sap/cds": "^9.9.0",
+    "@sap/xssec": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4.0",
+    "@sap/cds-dk": "^9.9.0",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "overrides": {
+    "@cap-js/sqlite": "^2.4.0",
+    "@cap-js/postgres": "^2.3.0",
+    "@eslint/js": "^9.0.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-catalog-app": "cds watch --open catalogapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/catalog-app",
+    "app/catalog-app"
+  ],
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "mocked",
+        "db": {
+          "kind": "hana"
+        }
+      },
+      "[hybrid]": {
+        "db": "hana"
+      },
+      "NorthWind": {
+        "kind": "odata-v4",
+        "model": "srv/external/NorthWind",
+        "[production]": {
+          "credentials": {
+            "destination": "NorthWind"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://services.odata.org/V4/Northwind/Northwind.svc"
+          }
+        }
+      },
+      "messaging": {
+        "kind": "local-messaging"
+      }
+    }
+  }
+}
